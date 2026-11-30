@@ -1,0 +1,12 @@
+{
+  "searches": [
+    "Shopify"
+  ],
+  "searchSort": "relevance",
+  "searchTime": "month",
+  "maxItemsPerSource": 10,
+  "maxResults": 10,
+  "includeComments": false,
+  "includeNSFW": false,
+  "maximizeCoverage": false
+}

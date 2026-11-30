@@ -1,0 +1,224 @@
+{
+  "actor": "deepmine/reddit-posts-scraper",
+  "verifiedDate": "2026-11-30",
+  "input": {
+    "type": "object",
+    "properties": {
+      "startUrls": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      },
+      "searches": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "maxItemsPerSource": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000
+      },
+      "maxResults": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "subreddits": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "hot",
+          "new",
+          "top",
+          "rising",
+          "controversial"
+        ]
+      },
+      "time": {
+        "type": "string",
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "month",
+          "year",
+          "all"
+        ]
+      },
+      "users": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "searchSort": {
+        "type": "string",
+        "enum": [
+          "relevance",
+          "new",
+          "top",
+          "comments",
+          "hot"
+        ]
+      },
+      "searchTime": {
+        "type": "string",
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "month",
+          "year",
+          "all"
+        ]
+      },
+      "withinSubreddit": {
+        "type": "string"
+      },
+      "maximizeCoverage": {
+        "type": "boolean"
+      },
+      "postedAfter": {
+        "type": "string"
+      },
+      "postedBefore": {
+        "type": "string"
+      },
+      "minScore": {
+        "type": "integer",
+        "minimum": -100000,
+        "maximum": 10000000
+      },
+      "includeNSFW": {
+        "type": "boolean"
+      },
+      "includeComments": {
+        "type": "boolean"
+      },
+      "maxCommentsPerPost": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000
+      },
+      "commentDepth": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "commentSort": {
+        "type": "string",
+        "enum": [
+          "confidence",
+          "top",
+          "new",
+          "controversial",
+          "old",
+          "qa"
+        ]
+      },
+      "proxyConfiguration": {
+        "type": "object"
+      },
+      "onlyCommentsNewerThan": {
+        "type": "string"
+      },
+      "flair": {
+        "type": "string"
+      },
+      "nestedComments": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "sampleFields": {
+    "type": "object",
+    "required": [
+      "dataType",
+      "id",
+      "title",
+      "url",
+      "communityName",
+      "upVotes",
+      "commentsCount",
+      "createdAt"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "dataType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "communityName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "upVotes": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "commentsCount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "events": {
+    "apify-default-dataset-item": {
+      "FREE": 0.00049,
+      "BRONZE": 0.00049,
+      "SILVER": 0.00042,
+      "GOLD": 0.00034,
+      "PLATINUM": 0.00034,
+      "DIAMOND": 0.00034
+    }
+  }
+}

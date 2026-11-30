@@ -1,0 +1,26 @@
+{
+  "shopify-keyword-month": {
+    "searches": [
+      "Shopify"
+    ],
+    "searchSort": "relevance",
+    "searchTime": "month",
+    "maxItemsPerSource": 10,
+    "maxResults": 10,
+    "includeComments": false,
+    "includeNSFW": false,
+    "maximizeCoverage": false
+  },
+  "entrepreneur-top-week": {
+    "subreddits": [
+      "Entrepreneur"
+    ],
+    "sort": "top",
+    "time": "week",
+    "maxItemsPerSource": 10,
+    "maxResults": 10,
+    "includeComments": false,
+    "includeNSFW": false,
+    "maximizeCoverage": false
+  }
+}
