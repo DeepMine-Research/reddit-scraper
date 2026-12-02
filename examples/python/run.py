@@ -8,7 +8,7 @@ from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 DEFAULT_INPUT = Path(__file__).resolve().parents[1] / "input.json"
-ENDPOINT = "https://api.apify.com/v2/acts/deepmine~reddit-posts-scraper/run-sync-get-dataset-items"
+ENDPOINT = "https://api.apify.com/v2/acts/deepmine~reddit-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -16,9 +16,9 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def run_actor(payload, token):
+def run_actor(payload, token, *, endpoint=ENDPOINT):
     request = Request(
-        ENDPOINT,
+        endpoint,
         data=json.dumps(payload, allow_nan=False).encode(),
         headers={"Content-Type": "application/json", "Accept": "application/json"},
         method="POST",

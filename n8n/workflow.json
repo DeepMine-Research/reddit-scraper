@@ -16,12 +16,12 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/deepmine~reddit-posts-scraper/run-sync-get-dataset-items",
+        "url": "https://api.apify.com/v2/acts/deepmine~reddit-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"searches\": [\n    \"Shopify\"\n  ],\n  \"searchSort\": \"relevance\",\n  \"searchTime\": \"month\",\n  \"maxItemsPerSource\": 10,\n  \"maxResults\": 10,\n  \"includeComments\": false,\n  \"includeNSFW\": false,\n  \"maximizeCoverage\": false\n}",
+        "jsonBody": "{\n  \"searches\": [\"Shopify\"],\n  \"searchType\": \"posts\",\n  \"searchSort\": \"relevance\",\n  \"searchTime\": \"month\",\n  \"maxItemsPerSource\": 10,\n  \"maxResults\": 10,\n  \"includeComments\": false,\n  \"includeNSFW\": false\n}",
         "options": {
           "timeout": 310000,
           "redirect": {

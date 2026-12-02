@@ -1,12 +1,10 @@
 {
-  "searches": [
-    "Shopify"
-  ],
+  "searches": ["Shopify"],
+  "searchType": "posts",
   "searchSort": "relevance",
   "searchTime": "month",
   "maxItemsPerSource": 10,
   "maxResults": 10,
   "includeComments": false,
-  "includeNSFW": false,
-  "maximizeCoverage": false
+  "includeNSFW": false
 }

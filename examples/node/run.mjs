@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DEFAULT_INPUT = new URL('../input.json', import.meta.url);
-const ENDPOINT = 'https://api.apify.com/v2/acts/deepmine~reddit-posts-scraper/run-sync-get-dataset-items';
+const ENDPOINT = 'https://api.apify.com/v2/acts/deepmine~reddit-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10';
 
 export async function runActor(payload, token, fetchImpl = fetch) {
   const response = await fetchImpl(ENDPOINT, {

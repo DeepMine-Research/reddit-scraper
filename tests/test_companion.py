@@ -9,6 +9,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
+from urllib.parse import parse_qs, urlsplit
 from urllib.request import urlopen
 
 import pytest
@@ -25,7 +26,8 @@ def read_json(relative):
 CONTRACT = read_json("tests/actor-contract.json")
 ACTOR = CONTRACT["actor"]
 API = f"https://api.apify.com/v2/acts/{ACTOR.replace('/', '~')}"
-ENDPOINT = f"{API}/run-sync-get-dataset-items"
+ENDPOINT = f"{API}/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10"
+MCP_TOOLS = "fetch-actor-details,call-actor,get-dataset-items," + ACTOR
 COMMANDS = [
     [sys.executable, str(EXAMPLES / "python/run.py")],
     ["node", str(EXAMPLES / "node/run.mjs")],
@@ -45,7 +47,7 @@ def validate(schema, value):
 
 def all_inputs():
     documented, _ = readme_blocks()
-    return [read_json("examples/input.json"), documented, *read_json("bench/cases.json").values()]
+    return [read_json("examples/input.json"), documented, read_json("examples/rag-input.json")]
 
 
 def test_all_json_files_parse():
@@ -56,10 +58,10 @@ def test_all_json_files_parse():
 
 
 def test_readme_input_and_output_match_default_build_contract():
-    default, documented, *benchmark = all_inputs()
+    default, documented, rag = all_inputs()
     assert default == documented
-    assert len(benchmark) == 2
-    for payload in [default, documented, *benchmark]:
+    assert rag["outputFormat"] == "rag_markdown"
+    for payload in [default, documented, rag]:
         validate(CONTRACT["input"], payload)
     _, sample = readme_blocks()
     validate(CONTRACT["sampleFields"], sample)
@@ -67,23 +69,27 @@ def test_readme_input_and_output_match_default_build_contract():
 
 def test_readme_pricing_matches_captured_events():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    events = CONTRACT["events"]
-    for event, rates in events.items():
-        label = {"job-details": "Job details", "company-details": "Company details"}.get(event)
-        prefix = f"| {label} (additional) |" if label else "| Base ("
-        row, = [line for line in readme.splitlines() if line.startswith(prefix)]
-        values = [rates.get("flat", rates.get(tier)) for tier in ("FREE", "BRONZE", "SILVER", "GOLD")]
-        assert row.split("|")[2:6] == [f" ${rate * 1000:.2f} " for rate in values]
+    rates = CONTRACT["events"]["apify-default-dataset-item"]
+    row, = [line for line in readme.splitlines()
+            if line.startswith(f"| [Reddit Scraper](https://apify.com/{ACTOR}) |")]
+    values = [rates[tier] for tier in ("FREE", "BRONZE", "GOLD")]
+    assert row.split("|")[3:6] == [f" ${rate * 1000:.2f} " for rate in values]
 
 
 @pytest.mark.parametrize("name", ["claude_desktop_config.json", "cursor_mcp.json"])
-def test_mcp_selects_only_this_actor(name):
+def test_mcp_selects_this_actor_and_supporting_tools(name):
     server, = read_json(f"mcp/{name}")["mcpServers"].values()
+    if name == "cursor_mcp.json":
+        assert set(server) == {"url"}
+        url = urlsplit(server["url"])
+        assert (url.scheme, url.netloc) == ("https", "mcp.apify.com")
+        assert parse_qs(url.query) == {"tools": [MCP_TOOLS]}
+        return
     assert server["command"] == "npx"
     flags = server["args"]
     assert flags[0] == "-y"
     assert flags[1].startswith("@apify/actors-mcp-server@")
-    assert flags[flags.index("--tools") + 1:] == [ACTOR, "--no-telemetry-enabled"]
+    assert flags[flags.index("--tools") + 1:] == [MCP_TOOLS, "--no-telemetry-enabled"]
     assert server["env"] == {"APIFY_TOKEN": "YOUR_APIFY_TOKEN"}
 
 
@@ -230,11 +236,17 @@ def test_against_live_default_build_and_effective_pricing():
     real_input["additionalProperties"] = False
     for payload in all_inputs():
         validate(real_input, payload)
+    posts = fetch("https://api.apify.com/v2/acts/deepmine~reddit-posts-scraper/builds/default")
+    posts_input = json.loads(posts["inputSchema"])
+    posts_input["additionalProperties"] = False
+    for payload in read_json("bench/cases.json").values():
+        validate(posts_input, payload)
 
     storages = build["actorDefinition"]["storages"]
     dataset = storages.get("dataset") or storages["datasets"]["default"]
     _, sample = readme_blocks()
     properties = dataset["fields"]["properties"]
+    assert {"ragMarkdown", "ragChunkId", "ragMetadata"} <= properties.keys()
     for key, value in sample.items():
         assert key in properties
         validate(properties[key], value)

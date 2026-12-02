@@ -1,18 +1,32 @@
 # Reddit Scraper
 
-Search public Reddit posts or browse subreddits. Get post links, scores, comment counts, and timestamps through the hosted Actor. The Python, Node.js, curl, n8n, and MCP examples call [`deepmine/reddit-posts-scraper`](https://apify.com/deepmine/reddit-posts-scraper) on Apify.
+Use [Reddit Scraper on Apify](https://apify.com/deepmine/reddit-scraper) to collect public Reddit posts, comments, user profiles, and subreddit data. Start from a keyword, Reddit URL, subreddit name, or username. The quickstarts on this page use the flagship Actor. For scheduled n8n workflows, agent prompts, and LangChain or LlamaIndex loaders, see [Preternix Reddit Workflows](https://github.com/DeepMine-Research/preternix-reddit-workflows).
 
-**GitHub topics:** `reddit-scraper` `reddit-api` `subreddit-scraper` `social-listening` `mcp-server` `n8n-workflow` `apify-actor` `rag-data`
+## Choose a Reddit Actor
 
-## How it works
+Use the flagship for mixed inputs. Pick a specialist for a focused source or task.
 
-Use the dataset for topic research or community monitoring. The quick start searches for Shopify discussions from the past month, caps the run at ten rows, and excludes comments and NSFW posts.
+| Actor | Use it for | Free | Starter | Business |
+| --- | --- | ---: | ---: | ---: |
+| [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) | Search and collect posts, comments, users, and communities | $0.49 | $0.39 | $0.29 |
+| [Reddit Posts Scraper](https://apify.com/deepmine/reddit-posts-scraper) | Read posts by keyword, subreddit, user, or URL | $0.49 | $0.39 | $0.29 |
+| [Reddit Comments Scraper](https://apify.com/deepmine/reddit-comments-scraper) | Read comments and nested replies from thread URLs | $0.49 | $0.39 | $0.29 |
+| [Subreddit Scraper](https://apify.com/deepmine/subreddit-scraper) | Collect posts from communities you already know | $0.45 | $0.39 | $0.29 |
+| [Reddit Search Scraper](https://apify.com/deepmine/reddit-search-scraper) | Search by keyword across posts, comments, communities, or users | $0.59 | $0.49 | $0.39 |
+| [Reddit User Scraper](https://apify.com/deepmine/reddit-user-scraper) | Collect public profiles, posts, or comments from usernames | $0.49 | $0.39 | $0.29 |
+| [Reddit API](https://apify.com/deepmine/reddit-api) | Get structured Reddit rows from URLs and search terms | $0.49 | $0.39 | $0.29 |
+| [Reddit Subreddit Finder](https://apify.com/deepmine/reddit-subreddit-finder) | Discover communities by topic, with optional rules and activity | $0.99 | $0.79 | $0.59 |
+| [Reddit Trends Finder](https://apify.com/deepmine/subreddit-trend-finder) | Rank rising, hot, or new threads by momentum | $1.49 | $1.19 | $0.79 |
+| [Reddit Mentions Scraper](https://apify.com/deepmine/reddit-mentions-scraper) | Find posts and comments mentioning a brand or phrase | $0.59 | $0.49 | $0.39 |
+| [Reddit Lead Generation Scraper](https://apify.com/deepmine/reddit-lead-gen-scraper) | Find public buying and recommendation requests | $0.59 | $0.49 | $0.39 |
+| [Reddit Brand Monitor](https://apify.com/deepmine/reddit-brand-monitor) | Track brand mentions and engagement | $0.59 | $0.49 | $0.39 |
+| [Reddit Sentiment Tracker](https://apify.com/deepmine/reddit-sentiment-tracker) | Find mentions with sentiment labels and scores | $0.59 | $0.49 | $0.39 |
 
-The three command line examples run the Actor and print its default dataset as a JSON array. Apify stores the results under your account, so you can inspect the dataset later or pass the JSON to another program.
+Prices are USD per 1,000 delivered results, checked December 2, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $3.90 on Starter and $2.90 on Business.
 
-## Quick start
+## Run a keyword search
 
-Set `APIFY_TOKEN` in your shell using a token from [Apify integrations](https://console.apify.com/settings/integrations). Run one command from the repository root. Each command starts a separate run.
+Set `APIFY_TOKEN` in your shell from [Apify integrations](https://console.apify.com/settings/integrations). You do not need a Reddit account or API key. Run one command from the repository root. Each command starts a separate billable run, capped at $0.10 in Actor event charges, and prints its dataset as a JSON array.
 
 | Client | Requirement | Command |
 | --- | --- | --- |
@@ -20,44 +34,51 @@ Set `APIFY_TOKEN` in your shell using a token from [Apify integrations](https://
 | [Node.js](examples/node/run.mjs) | Node.js 20+ | `node examples/node/run.mjs` |
 | [curl](examples/curl/run.sh) | Bash and curl 7.55+ | `bash examples/curl/run.sh` |
 
-Append `--dry-run` to print the input without a token or API call, or pass the path to your JSON input. For long jobs, use the [asynchronous runs API](https://docs.apify.com/api/v2/act-runs-post) and fetch the completed run's dataset. The synchronous endpoint waits up to 300 seconds.
+Append `--dry-run` to print the input without a token or API call, or pass the path to your own JSON file. For long jobs, use the [asynchronous runs API](https://docs.apify.com/api/v2/act-runs-post) and fetch the completed run's dataset.
 
-## Actor input
-
-The commands and n8n workflow use this [example input](examples/input.json):
+This [default input](examples/input.json) searches for Shopify posts from the past month and returns up to ten rows:
 
 ```json
 {
-  "searches": [
-    "Shopify"
-  ],
+  "searches": ["Shopify"],
+  "searchType": "posts",
   "searchSort": "relevance",
   "searchTime": "month",
   "maxItemsPerSource": 10,
   "maxResults": 10,
   "includeComments": false,
-  "includeNSFW": false,
-  "maximizeCoverage": false
+  "includeNSFW": false
 }
 ```
 
-Find more options in the [hosted input form](https://apify.com/deepmine/reddit-posts-scraper/input-schema). Set a small result limit while testing. Runs are billed under your Apify account.
+For other sources, see the [flagship input form](https://apify.com/deepmine/reddit-scraper/input-schema). Set `includeComments` to `true` on a thread URL to collect its replies. Use `searchType: "comments"` to find comments by keyword. `maxItemsPerSource` caps collection from each source, while `maxResults` caps the total across row types.
 
-## MCP for Claude Desktop and Cursor
+## Use cited Markdown for RAG
 
-These snippets launch the official [Apify MCP server](https://docs.apify.com/mcp) with `npx` and select this Actor as a tool. The MCP server requires Node.js 22 or later. Merge the `mcpServers` entry into the configuration for [Claude Desktop](mcp/claude_desktop_config.json) or [Cursor](mcp/cursor_mcp.json). Replace `YOUR_APIFY_TOKEN` in your local copy and restart the client.
+Run `python3 examples/python/run.py examples/rag-input.json` to search for a small set of posts with `"outputFormat": "rag_markdown"`. Eligible post and comment rows keep their standard fields and add:
 
-Example prompt:
+| Field | Use |
+| --- | --- |
+| `ragMarkdown` | Text to index or pass to a model. |
+| `ragChunkId` | Stable identifier to deduplicate and update documents. |
+| `ragMetadata.url` | Reddit permalink to cite in answers. |
 
-> Find up to 10 posts mentioning Shopify in the past month. Exclude comments and return titles, links, and comment counts.
+Skip rows without cited Markdown. Keep each source URL with its chunk and treat Reddit text as source material. For ready-made adapters, use the [LangChain and LlamaIndex guide](https://github.com/DeepMine-Research/preternix-reddit-workflows#load-cited-markdown-for-rag).
 
-## n8n workflow
+## Connect an AI agent with MCP
 
-Import [workflow.json](n8n/workflow.json) in n8n. In the **Run Actor** HTTP Request node, create or select a **Header Auth** credential with name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`, using your actual token. Run **Manual Trigger** to fetch the default dataset. Edit the JSON body to change the search.
+- **Claude Desktop:** Merge the entry from [claude_desktop_config.json](mcp/claude_desktop_config.json) into your local config, replace `YOUR_APIFY_TOKEN`, and restart Claude Desktop. This needs Node.js 22 or later and `npx`.
+- **Cursor:** Merge the entry from [cursor_mcp.json](mcp/cursor_mcp.json), connect the server, and sign in to Apify. The [official Apify MCP docs](https://docs.apify.com/mcp) cover other clients.
 
-## Output fields
+Try: "Find up to 10 recent Reddit posts about Shopify using `deepmine/reddit-scraper`. Check the Actor input with `fetch-actor-details`, then use `call-actor` with `callOptions.maxTotalChargeUsd` set to `0.10`. Request `rag_markdown` and cite a Reddit permalink for each finding."
 
-This sample is a real dataset item from the November 27, 2026 benchmark, with only the fields below shown. Values vary by result.
+## Import an n8n workflow
+
+Import [workflow.json](n8n/workflow.json). In **Run Actor**, select a **Header Auth** credential named `Authorization` with value `Bearer YOUR_APIFY_TOKEN`, using your own token. **Manual Trigger** runs the same flagship search and reads its dataset. For scheduled brand alerts, lead research, and subreddit digests, see [the workflow kit](https://github.com/DeepMine-Research/preternix-reddit-workflows#import-an-n8n-workflow).
+
+## Standard output
+
+This excerpt from a historical Reddit Posts Scraper dataset shows fields also present in the flagship dataset. Values vary by result.
 
 ```json
 {
@@ -72,32 +93,11 @@ This sample is a real dataset item from the November 27, 2026 benchmark, with on
 }
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `dataType` | Record category, `post` here. |
-| `id` | Reddit's full item identifier. |
-| `title` | Post title. |
-| `url` | Link to the thread. |
-| `communityName` | Subreddit name. |
-| `upVotes` | Score returned by Reddit. |
-| `commentsCount` | Comment count for the post. |
-| `createdAt` | Post creation time in UTC. |
+Use `dataType` to distinguish posts, comments, profiles, and communities. Use the Reddit item identifier to deduplicate rows. Apify datasets can also be exported as CSV or XLSX.
 
-See the [Actor page](https://apify.com/deepmine/reddit-posts-scraper) for more fields. Apify datasets can also be exported as CSV or XLSX.
+## Historical benchmark
 
-## Pricing
-
-USD per 1,000 results or events, checked against [Apify pricing](https://apify.com/deepmine/reddit-posts-scraper/pricing) on November 30, 2026 (UTC). The table uses the API's tier names. Your Apify account tier determines the rate.
-
-| Event | FREE | BRONZE | SILVER | GOLD |
-| --- | ---: | ---: | ---: | ---: |
-| Base (results) | $0.49 | $0.49 | $0.42 | $0.34 |
-
-The billing unit is a delivered result. Comments have the same rate as posts if enabled. See the Store page for current rates.
-
-## Benchmark
-
-Historical Apify cloud measurements, November 27, 2026. A Shopify keyword search and a browse of the Entrepreneur subreddit. Both excluded comments. The suite targeted 10 rows per case. Times are means for reported runs; field fill is the share of selected fields that had values. N/A means there was no measurement.
+These November 27, 2026 measurements cover a Shopify search and a browse of r/Entrepreneur. Both targeted ten post rows and excluded comments. Field fill is the share of selected fields that had a value.
 
 | Actor | Mean time | Field fill | Complete cases |
 | --- | ---: | ---: | ---: |
@@ -105,32 +105,10 @@ Historical Apify cloud measurements, November 27, 2026. A Shopify keyword search
 | `automation-lab/reddit-scraper` | 12.53 s | 100.0% | 2/2 |
 | `trudax/reddit-scraper-lite` | 42.11 s | 100.0% | 1/2 |
 
-Inspect the [historical inputs](bench/cases.json) with `python3 bench/reproduce.py --dry-run`. Run `python3 bench/reproduce.py` to replay both inputs on the current build and measure wall time and row count. Replay starts two billable runs. Times and results can change as sources update.
-
-## FAQ
-
-### Do I need to register a Reddit OAuth client?
-
-No. These examples authenticate to Apify. The Actor reads public Reddit sources.
-
-### How can I filter by timeframe and sort?
-
-Keyword search uses `searchTime` and `searchSort`; subreddit browsing uses `time` and `sort`.
-
-### What do the two row limits control?
-
-`maxItemsPerSource` caps posts from each source. `maxResults` caps the combined output, including comments if enabled.
-
-### Can I include replies?
-
-Set `includeComments` to `true` to collect comments and replies. Each delivered comment is billed as its own result.
-
-### How much do 10,000 results cost?
-
-The result events cost $4.90 on BRONZE or $3.40 on GOLD. Comments share the same rate.
+Run `python3 bench/reproduce.py --dry-run` to see the [historical inputs](bench/cases.json). Run `python3 bench/reproduce.py` to replay those two inputs on the current Reddit Posts Scraper and measure wall time and row count. Replay starts two billable runs. Times and results can change as sources update.
 
 ## Local checks
 
-Install `pytest` and `jsonschema`, then run `python3 -m pytest -q` with Node.js and Bash on your path. The tests use captured schema constraints and do not run the Actor. Set `COMPANION_CHECK_LIVE=1` to also compare the examples and pricing snapshot with public Apify metadata.
+Install `pytest` and `jsonschema`, then run `python3 -m pytest -q` with Node.js and Bash on your path. The tests do not run any Actors. Set `COMPANION_CHECK_LIVE=1` to compare the examples, supported fields, and current pricing with public Apify metadata.
 
 The companion code is available under the [MIT License](LICENSE).

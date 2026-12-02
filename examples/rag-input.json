@@ -1,0 +1,13 @@
+{
+  "searches": [
+    "passkeys"
+  ],
+  "searchType": "posts",
+  "withinSubreddit": "webdev",
+  "searchTime": "year",
+  "maxItemsPerSource": 10,
+  "maxResults": 10,
+  "includeComments": false,
+  "includeNSFW": false,
+  "outputFormat": "rag_markdown"
+}

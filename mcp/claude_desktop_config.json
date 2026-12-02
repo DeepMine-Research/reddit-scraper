@@ -4,9 +4,9 @@
       "command": "npx",
       "args": [
         "-y",
-        "@apify/actors-mcp-server@0.23.0",
+        "@apify/actors-mcp-server@latest",
         "--tools",
-        "deepmine/reddit-posts-scraper",
+        "fetch-actor-details,call-actor,get-dataset-items,deepmine/reddit-scraper",
         "--no-telemetry-enabled"
       ],
       "env": {

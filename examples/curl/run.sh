@@ -36,4 +36,4 @@ exec curl --disable --silent --show-error --fail --max-time 310 --location --max
   --header 'Accept: application/json' \
   --header @- \
   --data-binary "@$input" \
-  'https://api.apify.com/v2/acts/deepmine~reddit-posts-scraper/run-sync-get-dataset-items' <<< "Authorization: Bearer $APIFY_TOKEN"
+  'https://api.apify.com/v2/acts/deepmine~reddit-scraper/run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10' <<< "Authorization: Bearer $APIFY_TOKEN"

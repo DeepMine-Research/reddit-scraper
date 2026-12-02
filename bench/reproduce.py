@@ -8,6 +8,10 @@ from runpy import run_path
 from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
+BENCHMARK_ENDPOINT = (
+    "https://api.apify.com/v2/acts/deepmine~reddit-posts-scraper/"
+    "run-sync-get-dataset-items?timeout=240&maxTotalChargeUsd=0.10"
+)
 
 
 def main():
@@ -26,7 +30,7 @@ def main():
     runs = []
     for name, payload in cases.items():
         started = perf_counter()
-        items = run_actor(payload, token)
+        items = run_actor(payload, token, endpoint=BENCHMARK_ENDPOINT)
         runs.append({"case": name, "seconds": round(perf_counter() - started, 3), "rows": len(items)})
     print(json.dumps(runs, indent=2))
 
