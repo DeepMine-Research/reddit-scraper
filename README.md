@@ -34,7 +34,7 @@ Use the flagship for mixed inputs. Pick a specialist for a focused source or tas
 | [Reddit Mentions Scraper](https://apify.com/deepmine/reddit-mentions-scraper) | Track brand mentions in posts and comments, with sentiment labels and change tracking | $0.45 | $0.45 | $0.22 |
 | [Reddit Lead Generation Scraper](https://apify.com/deepmine/reddit-lead-gen-scraper) | Find public buying and recommendation requests | $0.59 | $0.45 | $0.22 |
 
-Prices are USD per 1,000 delivered results, checked December 2, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $3.90 on Starter and $2.90 on Business.
+Prices are USD per 1,000 delivered results, checked December 15, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $0.70 on Starter and $0.50 on Business.
 
 ## Run a keyword search
 

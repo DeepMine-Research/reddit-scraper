@@ -1,6 +1,6 @@
 {
   "actor": "deepmine/reddit-scraper",
-  "verifiedDate": "2026-12-02",
+  "verifiedDate": "2026-12-15",
   "input": {
     "type": "object",
     "properties": {
@@ -221,12 +221,10 @@
   },
   "events": {
     "apify-default-dataset-item": {
-      "FREE": 0.00049,
-      "BRONZE": 0.00039,
-      "SILVER": 0.00034,
-      "GOLD": 0.00029,
-      "PLATINUM": 0.00029,
-      "DIAMOND": 0.00029
+      "FREE": 0.00007,
+      "BRONZE": 0.00007,
+      "SILVER": 0.00006,
+      "GOLD": 0.00005
     }
   }
 }

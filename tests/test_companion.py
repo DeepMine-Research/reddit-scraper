@@ -67,13 +67,19 @@ def test_readme_input_and_output_match_default_build_contract():
     validate(CONTRACT["sampleFields"], sample)
 
 
+def usd(rate):
+    """Format a per-event USD rate as a README cell per 1,000 events ($0.07, $0.055)."""
+    text = f"{rate * 1000:.3f}"
+    return f" ${text[:-1] if text.endswith('0') else text} "
+
+
 def test_readme_pricing_matches_captured_events():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     rates = CONTRACT["events"]["apify-default-dataset-item"]
     row, = [line for line in readme.splitlines()
             if line.startswith(f"| [Reddit Scraper](https://apify.com/{ACTOR}) |")]
     values = [rates[tier] for tier in ("FREE", "BRONZE", "GOLD")]
-    assert row.split("|")[3:6] == [f" ${rate * 1000:.2f} " for rate in values]
+    assert row.split("|")[3:6] == [usd(rate) for rate in values]
 
 
 @pytest.mark.parametrize("name", ["claude_desktop_config.json", "cursor_mcp.json"])
