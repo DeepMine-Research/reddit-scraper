@@ -2,6 +2,21 @@
 
 Use [Reddit Scraper on Apify](https://apify.com/deepmine/reddit-scraper) to collect public Reddit posts, comments, user profiles, and subreddit data. Start from a keyword, Reddit URL, subreddit name, or username. The quickstarts on this page use the flagship Actor. For scheduled n8n workflows, agent prompts, and LangChain or LlamaIndex loaders, see [Preternix Reddit Workflows](https://github.com/DeepMine-Research/preternix-reddit-workflows).
 
+<!-- price-sync: actor=deepmine/reddit-scraper -->
+> **All-in price, checked December 15, 2026:** [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) costs $0.07 on Free and $0.05 on Business per 1,000 results, for posts, comments, users and communities alike, with no start fee.
+>
+> For comparison, `trudax/reddit-scraper-lite` lists $1.80 on Free and $1.00 on Business per 1,000 results.
+>
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~reddit-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"searches":["Shopify"],"searchType":"posts","maxResults":10}'
+```
+
 ## Choose a Reddit Actor
 
 Use the flagship for mixed inputs. Pick a specialist for a focused source or task.
@@ -13,14 +28,11 @@ Use the flagship for mixed inputs. Pick a specialist for a focused source or tas
 | [Reddit Comments Scraper](https://apify.com/deepmine/reddit-comments-scraper) | Read comments and nested replies from thread URLs | $0.18 | $0.15 | $0.12 |
 | [Subreddit Scraper](https://apify.com/deepmine/subreddit-scraper) | Collect posts from communities you already know | $0.09 | $0.07 | $0.05 |
 | [Reddit Search Scraper](https://apify.com/deepmine/reddit-search-scraper) | Search by keyword across posts, comments, communities, or users | $0.07 | $0.07 | $0.05 |
-| [Reddit User Scraper](https://apify.com/deepmine/reddit-user-scraper) | Collect public profiles, posts, or comments from usernames | $0.09 | $0.07 | $0.05 |
 | [Reddit API](https://apify.com/deepmine/reddit-api) | Get structured Reddit rows from URLs and search terms | $0.49 | $0.35 | $0.12 |
 | [Reddit Subreddit Finder](https://apify.com/deepmine/reddit-subreddit-finder) | Discover communities by topic, with optional rules and activity | $0.69 | $0.69 | $0.35 |
 | [Reddit Trends Finder](https://apify.com/deepmine/subreddit-trend-finder) | Rank rising, hot, or new threads by momentum | $1.49 | $0.99 | $0.55 |
-| [Reddit Mentions Scraper](https://apify.com/deepmine/reddit-mentions-scraper) | Find posts and comments mentioning a brand or phrase | $0.45 | $0.45 | $0.22 |
+| [Reddit Mentions Scraper](https://apify.com/deepmine/reddit-mentions-scraper) | Track brand mentions in posts and comments, with sentiment labels and change tracking | $0.45 | $0.45 | $0.22 |
 | [Reddit Lead Generation Scraper](https://apify.com/deepmine/reddit-lead-gen-scraper) | Find public buying and recommendation requests | $0.59 | $0.45 | $0.22 |
-| [Reddit Brand Monitor](https://apify.com/deepmine/reddit-brand-monitor) | Track brand mentions and engagement | $0.59 | $0.45 | $0.22 |
-| [Reddit Sentiment Tracker](https://apify.com/deepmine/reddit-sentiment-tracker) | Find mentions with sentiment labels and scores | $0.59 | $0.45 | $0.22 |
 
 Prices are USD per 1,000 delivered results, checked December 2, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $3.90 on Starter and $2.90 on Business.
 
