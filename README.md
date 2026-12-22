@@ -3,7 +3,7 @@
 Use [Reddit Scraper on Apify](https://apify.com/deepmine/reddit-scraper) to collect public Reddit posts, comments, user profiles, and subreddit data. Start from a keyword, Reddit URL, subreddit name, or username. The quickstarts on this page use the flagship Actor. For scheduled n8n workflows, agent prompts, and LangChain or LlamaIndex loaders, see [Preternix Reddit Workflows](https://github.com/DeepMine-Research/preternix-reddit-workflows).
 
 <!-- price-sync: actor=deepmine/reddit-scraper -->
-> **All-in price, checked December 15, 2026:** [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) costs $0.07 on Free and $0.05 on Business per 1,000 results, for posts, comments, users and communities alike, with no start fee.
+> **All-in price, checked December 21, 2026:** [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) costs $0.07 on Free and $0.05 on Business per 1,000 results, for posts, comments, users and communities alike, with no start fee.
 >
 > For comparison, `trudax/reddit-scraper-lite` lists $1.80 on Free and $1.00 on Business per 1,000 results.
 >
@@ -80,17 +80,17 @@ Use the flagship for mixed inputs. Pick a specialist for a focused source or tas
 | Actor | Use it for | Free | Starter | Business |
 | --- | --- | ---: | ---: | ---: |
 | [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) | Search and collect posts, comments, users, and communities | $0.07 | $0.07 | $0.05 |
-| [Reddit Posts Scraper](https://apify.com/deepmine/reddit-posts-scraper) | Read posts by keyword, subreddit, user, or URL | $0.09 | $0.07 | $0.05 |
-| [Reddit Comments Scraper](https://apify.com/deepmine/reddit-comments-scraper) | Read comments and nested replies from thread URLs | $0.18 | $0.15 | $0.12 |
-| [Subreddit Scraper](https://apify.com/deepmine/subreddit-scraper) | Collect posts from communities you already know | $0.09 | $0.07 | $0.05 |
+| [Reddit Posts Scraper](https://apify.com/deepmine/reddit-posts-scraper) | Read posts by keyword, subreddit, user, or URL | $0.07 | $0.07 | $0.05 |
+| [Reddit Comments Scraper](https://apify.com/deepmine/reddit-comments-scraper) | Read comments and nested replies from thread URLs | $0.15 | $0.15 | $0.12 |
+| [Subreddit Scraper](https://apify.com/deepmine/subreddit-scraper) | Collect posts from communities you already know | $0.07 | $0.07 | $0.05 |
 | [Reddit Search Scraper](https://apify.com/deepmine/reddit-search-scraper) | Search by keyword across posts, comments, communities, or users | $0.07 | $0.07 | $0.05 |
-| [Reddit API](https://apify.com/deepmine/reddit-api) | Get structured Reddit rows from URLs and search terms | $0.49 | $0.35 | $0.12 |
+| [Reddit API](https://apify.com/deepmine/reddit-api) | Get structured Reddit rows from URLs and search terms | $0.09 | $0.09 | $0.07 |
 | [Reddit Subreddit Finder](https://apify.com/deepmine/reddit-subreddit-finder) | Discover communities by topic, with optional rules and activity | $0.69 | $0.69 | $0.35 |
-| [Reddit Trends Finder](https://apify.com/deepmine/subreddit-trend-finder) | Rank rising, hot, or new threads by momentum | $1.49 | $0.99 | $0.55 |
+| [Reddit Trends Finder](https://apify.com/deepmine/subreddit-trend-finder) | Rank rising, hot, or new threads by momentum | $0.99 | $0.99 | $0.55 |
 | [Reddit Mentions Scraper](https://apify.com/deepmine/reddit-mentions-scraper) | Track brand mentions in posts and comments, with sentiment labels and change tracking | $0.45 | $0.45 | $0.22 |
-| [Reddit Lead Generation Scraper](https://apify.com/deepmine/reddit-lead-gen-scraper) | Find public buying and recommendation requests | $0.59 | $0.45 | $0.22 |
+| [Reddit Lead Generation Scraper](https://apify.com/deepmine/reddit-lead-gen-scraper) | Find public buying and recommendation requests | $0.45 | $0.45 | $0.22 |
 
-Prices are USD per 1,000 delivered results, checked December 15, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $0.70 on Starter and $0.50 on Business.
+Prices are USD per 1,000 delivered results, checked December 21, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $0.70 on Starter and $0.50 on Business.
 
 ## Run a keyword search
 
