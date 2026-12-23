@@ -1,12 +1,31 @@
 # Reddit Scraper
 
-Use [Reddit Scraper on Apify](https://apify.com/deepmine/reddit-scraper) to collect public Reddit posts, comments, user profiles, and subreddit data. Start from a keyword, Reddit URL, subreddit name, or username. The quickstarts on this page use the flagship Actor. For scheduled n8n workflows, agent prompts, and LangChain or LlamaIndex loaders, see [Preternix Reddit Workflows](https://github.com/DeepMine-Research/preternix-reddit-workflows).
+## Switch from Automation Lab in 10 seconds
+
+**From $0.05/1K Reddit results, all-in, $0 start, no login. 7x cheaper than the most used Reddit scraper on Apify.** Change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("automation-lab/reddit-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/reddit-scraper").call(run_input=run_input)
+```
 
 <!-- price-sync: actor=deepmine/reddit-scraper -->
-> **All-in price, checked December 21, 2026:** [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) costs $0.07 on Free and $0.05 on Business per 1,000 results, for posts, comments, users and communities alike, with no start fee.
->
-> For comparison, `trudax/reddit-scraper-lite` lists $1.80 on Free and $1.00 on Business per 1,000 results.
->
+| Price per 1,000 results | This Actor | `automation-lab/reddit-scraper`, comments | Same Actor, posts | Cheaper |
+| --- | ---: | ---: | ---: | ---: |
+| Free | **$0.07** | $0.75 | $1.15 | 10x |
+| Starter | **$0.07** | $0.65 | $1.00 | 9x |
+| Scale | **$0.06** | $0.51 | $0.78 | 8x |
+| Business | **$0.05** | $0.39 | $0.60 | 7x |
+| Start fee | **$0** | $0.003 per run | $0.003 per run | |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. The headline compares with comments, the cheapest row there, and is the smallest gap of the four plans, rounded down. You need an Apify account and token to run it.
+
+**Input mapping:** `urls`, `searchQueries`, `sort`, `timeFilter`, `maxPostsPerSource` and `includeComments` are read as they are. Posts, comments, users and communities cost the same. Leave out the `mcpDestination` fields: send rows on with n8n or Make instead.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/reddit.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/reddit.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/reddit.json) files for this job, the [switch guide](https://preternix.com/switch/reddit/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
+Use [Reddit Scraper on Apify](https://apify.com/deepmine/reddit-scraper) to collect public Reddit posts, comments, user profiles, and subreddit data. Start from a keyword, Reddit URL, subreddit name, or username. The quickstarts on this page use the flagship Actor. For scheduled n8n workflows, agent prompts, and LangChain or LlamaIndex loaders, see [Preternix Reddit Workflows](https://github.com/DeepMine-Research/reddit-workflows).
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -92,7 +111,7 @@ Use the flagship for mixed inputs. Pick a specialist for a focused source or tas
 | [Reddit Mentions Scraper](https://apify.com/deepmine/reddit-mentions-scraper) | Track brand mentions in posts and comments, with sentiment labels and change tracking | $0.45 | $0.45 | $0.22 |
 | [Reddit Lead Generation Scraper](https://apify.com/deepmine/reddit-lead-gen-scraper) | Find public buying and recommendation requests | $0.45 | $0.45 | $0.22 |
 
-Prices are USD per 1,000 delivered results, checked December 21, 2026 (UTC). Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $0.70 on Starter and $0.50 on Business.
+Prices are USD per 1,000 delivered results, checked December 22, 2026. Each Actor charges per result with no start fee. See the Store listings for all plans and current rates. For example, 10,000 flagship results cost $0.70 on Starter and $0.50 on Business.
 
 ## Run a keyword search
 
